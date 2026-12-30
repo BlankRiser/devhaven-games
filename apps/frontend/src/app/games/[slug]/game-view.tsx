@@ -1,7 +1,8 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { recordRecentGame } from "@/features/common/recent-games";
 import { GAMES_LIST } from "@/features/games-list";
 
 interface GameViewProperties {
@@ -12,10 +13,16 @@ export const GameView = ({ slug }: GameViewProperties) => {
   const game = GAMES_LIST.find((item) => item.slug === slug);
   const GameComponent = game?.component;
 
+  useEffect(() => {
+    if (game) {
+      recordRecentGame(game.slug);
+    }
+  }, [game]);
+
   if (!GameComponent) {
     return (
       <div className="text-muted-foreground grid h-full place-items-center p-6 text-xs tracking-widest uppercase">
-        Module not found in manifest
+        Game not found in library
       </div>
     );
   }

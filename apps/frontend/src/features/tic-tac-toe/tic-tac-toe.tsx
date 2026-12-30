@@ -13,7 +13,7 @@ const TicTacToe = () => {
   const [mode, setMode] = useState<"local" | "online">(() => {
     if (typeof window !== "undefined") {
       const parameters = new URLSearchParams(window.location.search);
-      if (parameters.has("room")) {
+      if (parameters.has("room") || parameters.get("mode") === "online") {
         return "online";
       }
     }

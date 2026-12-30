@@ -6,20 +6,20 @@ import { buttonVariants } from "@/components/ui/button";
 export default function NotFound() {
   return (
     <div className="grid h-full w-full flex-1 place-items-center p-6">
-      <div className="border-border bg-card flex flex-col items-center gap-2 border p-8 text-center">
-        <span className="text-muted-foreground text-xs leading-4 font-light tracking-widest uppercase">
-          ERR // 404 MANIFEST MISSING
+      <div className="border-border bg-card flex max-w-md flex-col items-center gap-2 border p-8 text-center">
+        <span className="text-muted-foreground text-xs leading-4 tracking-widest uppercase">
+          404 · Not Found
         </span>
-        <h2 className="font-heading mt-1.5 text-[48px] leading-[48px] font-medium tracking-[-0.025em] uppercase">
-          Not Found
-        </h2>
-        <p className="text-muted-foreground mt-2 text-xs leading-4 font-light">
-          Could not locate the requested module in the shipping manifest.
+        <h1 className="font-heading mt-1.5 text-5xl leading-none font-medium tracking-[-0.025em] uppercase">
+          Game Missing
+        </h1>
+        <p className="text-muted-foreground mt-2 text-xs leading-5">
+          We couldn&apos;t find that page in the DevHaven arcade library.
         </p>
-        <div className="mt-2 pt-2">
+        <div className="mt-3">
           <Link href="/" className={buttonVariants({ variant: "default" })}>
             <ArrowLeftIcon data-icon="inline-start" />
-            <span>Return to Manifest</span>
+            <span>Back to Games</span>
           </Link>
         </div>
       </div>
